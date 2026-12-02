@@ -1,0 +1,8 @@
+{
+  "challenge_module": "WOWII421bc.Challenge",
+  "solution_module": "WOWII421bc.Solution",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture421b.conjecture421b", "WrittenOnTheWallII.GraphConjecture421b.conjecture421b.variants.strong", "WrittenOnTheWallII.GraphConjecture421c.conjecture421c", "WrittenOnTheWallII.GraphConjecture421c.conjecture421c.variants.strong"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,43 @@
+name: Palomar preflight
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight-421bc:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: wowii421bcpf
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-421bc.json","formalization_metadata_path":"metadata/421bc/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-431a:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: wowii431apf1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-431a.json","formalization_metadata_path":"metadata/431a/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  preflight-255:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: wowii255pf01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-255.json","formalization_metadata_path":"metadata/255/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

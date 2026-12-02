@@ -1,0 +1,161 @@
+version: "v0.4"
+
+project:
+  name: "Graffiti.pc Conjectures 421b and 421c (Written on the Wall II) are true"
+  description: >-
+    Written on the Wall II Conjectures 421b and 421c of Graffiti.pc bound the
+    independent domination number i(G) of a connected graph G on n > 3 vertices
+    by its domination number γ(G) times a local parameter: 421b claims
+    i(G) ≤ γ(G)·⌊ε/2 − 1⌋, where ε is the maximum of |N(u) ∪ N(v)| over the edges
+    uv, and 421c claims i(G) ≤ γ(G)(|N[M_λ]| − 3), where M_λ is the set of
+    vertices v whose open neighbourhood has the largest independence number and
+    N[M_λ] is its closed neighbourhood. Both conjectures are proved, in the
+    stronger forms i(G) ≤ 1 + (γ(G) − 1)(⌊ε/2⌋ − 1) and
+    i(G) ≤ 1 + (γ(G) − 1)(|N[M_λ]| − 3), by an argument in the style of
+    Bollobás and Cockayne: a maximal independent subset of a minimum dominating
+    set is extended to an independent dominating set, and each remaining vertex
+    of the dominating set costs at most the local parameter minus one.
+  authors:
+    - "Antonio Manrique de Lara Martín"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Antonio Manrique de Lara Martín"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Graffiti.pc Conjectures 421b and 421c are true"
+    authors:
+      - "Antonio Manrique de Lara Martín"
+    id: "doi:10.5281/zenodo.24652040"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24652040"
+    relationship: formalizes
+    note: >-
+      Manuscript by the author of this formalization (Zenodo, 29 November 2026).
+      It gives the proof formalized here. Version 1 of the record
+      (doi:10.5281/zenodo.24649890) contains the manuscript only; version 2 adds
+      an earlier version of this Lean proof.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjectures 421b and 421c"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: other
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    relationship: background
+    note: >-
+      Conjecture list that states both conjectures (announced 8 December 2010).
+      The statements formalized here follow the list's definitions 4, 28 and 54.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Graph-theoretic parameters concerning domination, independence, and irredundance"
+    authors:
+      - "Béla Bollobás"
+      - "Ernest J. Cockayne"
+    id: "doi:10.1002/jgt.3190030306"
+    type: paper
+    location: "J. Graph Theory 3 (1979) 241–249"
+    relationship: background
+    note: "The proof follows their argument bounding i(G) in terms of γ(G)."
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8680"
+    relationship: other
+    note: >-
+      Statement-only formalization of 421b and 421c, with the strong variants, in
+      Formal Conjectures, contributed by the same author. The definitions and the
+      four compared theorems here have the same names and statements, and the
+      definitions of domination, independent domination and local independence
+      are copied from Formal Conjectures (Apache-2.0).
+  - id: "https://zenodo.org/records/24652040/files/GraphConjecture421bc.lean"
+    relationship: other
+    note: >-
+      Earlier version of this proof by the same author, written against Formal
+      Conjectures on Lean 4.33.1. This repository ports it to a standalone Mathlib
+      project on Lean 4.35.0. The mathematics is unchanged.
+
+status:
+  scope: >-
+    Both conjectures and both stronger forms are proved for every finite simple
+    connected graph on more than three vertices, as stated. The vertex type lives
+    in Type. The main statements are in ℤ, with the floor taken in ℚ, so nothing
+    is truncated; the strong forms are in ℕ, and under the hypotheses γ(G) ≥ 1,
+    ε ≥ 4 and |N[M_λ]| ≥ 4, so their subtractions are exact.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "WrittenOnTheWallII.GraphConjecture421b.conjecture421b"
+    - "WrittenOnTheWallII.GraphConjecture421c.conjecture421c"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude found the proof, wrote the manuscript and the Lean formalization,
+        and ran exhaustive Python checks of both inequalities on all connected
+        graphs on 4 to 9 vertices. A later Claude session (Claude Opus 5.5) ported
+        the Lean proof to this standalone project.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local machine"
+      prompting_notes: "Prove or refute open Written on the Wall II conjectures, then formalize the result in Lean."
+  spend_usd: "not tracked"
+  notes: >-
+    Antonio Manrique de Lara Martín directed the work and takes responsibility for
+    it. Claude (Anthropic) produced the proof, the manuscript and the Lean code;
+    a separate Claude review pass checked the statements and the proof. The proof
+    is checked by Lean.
+
+fidelity:
+  divergences: >-
+    The source names M_λ in 421b but does not use it; the statement omits it.
+    N(e) for an edge e = uv is read as the set of vertices adjacent to u or to v,
+    which contains u and v, and N[M_λ] as the closed neighbourhood of the set
+    M_λ. The manuscript shows that the alternative readings (excluding the ends of
+    e, the open neighbourhood N(M_λ), or N[v] for a single v in M_λ) already fail
+    on four vertices.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), separate review pass"
+  notes: >-
+    The Lean statements were also reviewed for fidelity to the source and approved
+    in Formal Conjectures pull request 8680. No human expert has reviewed the
+    proof. Novelty: searches of GitHub, Zenodo and the Written on the Wall II
+    page in November 2026 found no earlier proof or counterexample.
+
+alignment:
+  namespace: "WrittenOnTheWallII"
+  statements:
+    - source: "Written on the Wall II, Conjecture 421b"
+      lean: "WrittenOnTheWallII.GraphConjecture421b.conjecture421b"
+      module: "WOWII421bc.Solution"
+      status: proved
+      note: "i(G) ≤ γ(G)·⌊ε/2 − 1⌋ for connected G on n > 3 vertices, stated in ℤ."
+    - source: "Manuscript, strong form of 421b"
+      lean: "WrittenOnTheWallII.GraphConjecture421b.conjecture421b.variants.strong"
+      module: "WOWII421bc.Solution"
+      status: proved
+      note: "i(G) ≤ 1 + (γ(G) − 1)(⌊ε/2⌋ − 1), stated in ℕ."
+    - source: "Written on the Wall II, Conjecture 421c"
+      lean: "WrittenOnTheWallII.GraphConjecture421c.conjecture421c"
+      module: "WOWII421bc.Solution"
+      status: proved
+      note: "i(G) ≤ γ(G)(|N[M_λ]| − 3) for connected G on n > 3 vertices, stated in ℤ."
+    - source: "Manuscript, strong form of 421c"
+      lean: "WrittenOnTheWallII.GraphConjecture421c.conjecture421c.variants.strong"
+      module: "WOWII421bc.Solution"
+      status: proved
+      note: "i(G) ≤ 1 + (γ(G) − 1)(|N[M_λ]| − 3), stated in ℕ."
+
+acknowledgements: "Lean and Mathlib contributors; the Formal Conjectures project, whose definitions are reused."

@@ -1,0 +1,8 @@
+{
+  "challenge_module": "WOWII431a.Challenge",
+  "solution_module": "WOWII431a.Solution",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture431a.conjecture431a", "WrittenOnTheWallII.GraphConjecture431a.conjecture431a.variants.min_value"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

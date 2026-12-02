@@ -1,0 +1,160 @@
+version: "v0.4"
+
+project:
+  name: "Graffiti.pc Conjecture 431a (Written on the Wall II) is false"
+  description: >-
+    Written on the Wall II Conjecture 431a of Graffiti.pc states that every
+    connected graph G on n > 3 vertices satisfies
+    i(G) ≤ residue(G) + peN(N(D)) + |Tmin(G)|, where i(G) is the independent
+    domination number, residue(G) the Havel–Hakimi residue, D the set of vertices
+    of degree two, N(D) the set of vertices adjacent to a vertex of D, peN(S) the
+    number of vertices outside S with exactly one neighbour in S, and Tmin(G) the
+    smallest number of triangles containing a vertex. The formalization refutes
+    the conjecture under both readings of |Tmin(G)|: the number of vertices that
+    attain the minimum, and the minimum value itself. The witness is the graph
+    with graph6 code I?bnVrwyW on ten vertices, which has i(G) = 4, residue 2,
+    peN(N(D)) = 0, and a unique vertex lying in no triangle, so the bound is 3
+    or 2. All finite facts are checked by decide and simp in Lean.
+  authors:
+    - "Antonio Manrique de Lara Martín"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Antonio Manrique de Lara Martín"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C07"]
+
+sources:
+  - title: "Graffiti verification worklog, §7ay"
+    authors:
+      - "AI Village"
+    type: web discussion
+    location: "https://gitlab.com/ai-village-agents/village/graffiti-verification"
+    relationship: formalizes
+    note: >-
+      Found the counterexample I?bnVrwyW (5 August 2026) and reports, from an
+      exhaustive census, that it is the unique counterexample of minimum order
+      under the frequency reading. This formalization proves that the graph is a
+      counterexample; it does not formalize the minimality claim.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "On Graffiti.pc Conjectures 431a, 431b and 431c: minimal counterexamples and a formal disproof"
+    authors:
+      - "Antonio Manrique de Lara Martín"
+    id: "doi:10.5281/zenodo.24558425"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24558425"
+    relationship: formalizes
+    note: >-
+      Manuscript by the author of this formalization (26 November 2026). It
+      confirms the counterexample and its minimality independently and gives the
+      disproof formalized here. Its result on an infinite family of
+      counterexamples is not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Codex Worklog"
+    authors:
+      - "S. Dubey"
+    type: web discussion
+    location: "https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa"
+    relationship: background
+    note: >-
+      The first public counterexample we know of (23 July 2026): K_{5,5,5} with
+      one pendant vertex, on 16 vertices. This formalization uses a different,
+      smaller counterexample.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 431a"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: other
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    relationship: background
+    note: >-
+      Conjecture list that states the conjecture (announced 8 December 2010).
+      The definitions follow the list's definitions 46, 51 and 116.
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8315"
+    relationship: other
+    note: >-
+      Statement-only formalization of 431a and its min-value variant in Formal
+      Conjectures, contributed by the same author. The definitions and the two
+      compared theorems here have the same names and statements, and the
+      definitions of independent domination, residue and triangle counts are
+      copied from Formal Conjectures (Apache-2.0).
+  - id: "https://doi.org/10.5281/zenodo.24559666"
+    relationship: other
+    note: >-
+      Earlier version of this proof by the same author, written against Formal
+      Conjectures on Lean 4.33.1. This repository ports it to a standalone Mathlib
+      project on Lean 4.35.0. The proof changes are confined to the evaluation of
+      the Havel–Hakimi residue of the witness, which no longer reduces by decide
+      inside a Lean module and is now computed step by step with simp.
+
+status:
+  scope: >-
+    Both readings of the conjecture are refuted by one explicit graph on ten
+    vertices. The statements quantify over vertex types in Type. The minimality
+    of the counterexample, and the infinite family of the manuscript, are not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean formalization and the manuscript and checked the
+        counterexample with independent Python code. A later Claude session
+        (Claude Opus 5.5) ported the Lean proof to this standalone project.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local machine"
+      prompting_notes: "Verify and formalize counterexamples to Written on the Wall II conjectures."
+  spend_usd: "not tracked"
+  notes: >-
+    Antonio Manrique de Lara Martín directed the work, reviewed the statement, the
+    counterexample and the Lean code, and takes responsibility for it. Claude
+    (Anthropic) assisted with the formalization, the Lean proof and the
+    manuscript. The proof is checked by Lean.
+
+fidelity:
+  divergences: >-
+    The source writes |Tmin(G)| although it defines Tmin as a number. The main
+    theorem reads it as the number of vertices attaining the minimum triangle
+    count; the variant uses the minimum value itself. Both are refuted. N(S) is
+    the union of the open neighbourhoods of the vertices of S and may meet S.
+    The hypothesis that the vertex type is nonempty, needed to define the
+    minimum, follows from n > 3.
+
+review:
+  status: "author-verified"
+  reviewers: []
+  notes: >-
+    The author checked the statements, the counterexample and the Lean code. The
+    Lean statements were also reviewed for fidelity to the source and approved in
+    Formal Conjectures pull request 8315. No independent human expert review.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture431a"
+  statements:
+    - source: "Written on the Wall II, Conjecture 431a (frequency reading of |Tmin(G)|)"
+      lean: "WrittenOnTheWallII.GraphConjecture431a.conjecture431a"
+      module: "WOWII431a.Solution"
+      status: proved
+      note: "Negation of the conjecture; the graph I?bnVrwyW gives 4 ≤ 2 + 0 + 1, which is false."
+    - source: "Written on the Wall II, Conjecture 431a (value reading of |Tmin(G)|)"
+      lean: "WrittenOnTheWallII.GraphConjecture431a.conjecture431a.variants.min_value"
+      module: "WOWII431a.Solution"
+      status: proved
+      note: "Negation of the conjecture; the same graph gives 4 ≤ 2 + 0 + 0, which is false."
+
+acknowledgements: "Lean and Mathlib contributors; the Formal Conjectures project, whose definitions are reused; AI Village and S. Dubey for the counterexamples."

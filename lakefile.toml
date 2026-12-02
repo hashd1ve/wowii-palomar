@@ -1,0 +1,20 @@
+name = "WOWII"
+version = "0.1.0"
+defaultTargets = ["WOWII421bc", "WOWII431a", "WOWII255"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "WOWII421bc"
+roots = ["WOWII421bc.Challenge", "WOWII421bc.Solution"]
+
+[[lean_lib]]
+name = "WOWII431a"
+roots = ["WOWII431a.Challenge", "WOWII431a.Solution"]
+
+[[lean_lib]]
+name = "WOWII255"
+roots = ["WOWII255.Challenge", "WOWII255.Solution"]

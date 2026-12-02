@@ -1,0 +1,143 @@
+version: "v0.4"
+
+project:
+  name: "A corrected form of Graffiti.pc Conjecture 255 (Written on the Wall II)"
+  description: >-
+    Written on the Wall II Conjecture 255 of Graffiti.pc claims
+    γ_t(G) ≥ 2|C| / max_e |N(e)| for every connected graph G, where γ_t is the
+    total domination number, C the set of centres and N(e) the set of vertices
+    adjacent to an end of the edge e. The conjecture is false; its least
+    counterexample has eleven vertices. The formalization proves the corrected
+    bound |C| ≤ (γ_t(G) − 1) · max_e |N(e)| for every connected graph on at least
+    two vertices, which is the conjectured inequality with the constant 2
+    replaced by t/(t − 1) for graphs with γ_t(G) = t. The proof covers the
+    vertex set by γ_t(G) − 1 edge neighbourhoods of edges inside a minimum total
+    dominating set, the covering argument of T. Newton for the sibling
+    Conjecture 256, and uses |C| ≤ n.
+  authors:
+    - "Antonio Manrique de Lara Martín"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Antonio Manrique de Lara Martín"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C12"]
+
+sources:
+  - title: "Smallest counterexamples and unbounded families for Graffiti.pc Conjectures 108, 255, 382c and 393d"
+    authors:
+      - "Antonio Manrique de Lara Martín"
+    id: "doi:10.5281/zenodo.24569378"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24569378"
+    relationship: formalizes
+    note: >-
+      Manuscript by the author of this formalization (26 November 2026). It
+      states the corrected bound and shows that the constant t/(t − 1) is best
+      possible for every t ≥ 2; only the bound is formalized here.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Minimum-Order Counterexamples to Graffiti.pc Conjecture 256 and Sharp Bounds for Total Domination"
+    authors:
+      - "Tony Newton"
+    id: "doi:10.5281/zenodo.24427699"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24427699"
+    relationship: adapts
+    note: >-
+      Proves the covering bound n ≤ (γ_t(G) − 1) · max_e |N(e)| for Conjecture
+      256. The bound formalized here follows from it and |C| ≤ n; the Lean proof
+      formalizes the covering argument.
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 255"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: other
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    relationship: background
+    note: "Conjecture list that states the conjecture (announced 23 February 2007); definition 28 defines N(e)."
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000006"
+    relationship: independent
+    note: >-
+      burgerge/wowii255-total-domination proves that the largest constant c with
+      γ_t(G) ≥ c|C| / max_e |N(e)| for all connected graphs is 1. The bound here is
+      stronger for each fixed value of γ_t.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000011"
+    relationship: independent
+    note: "The same repository proves that the least counterexample to Conjecture 255 has eleven vertices."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/8344"
+    relationship: other
+    note: >-
+      Statement-only formalization of Conjecture 255 and its variants in Formal
+      Conjectures, contributed by the same author. The definition and the compared
+      theorem here have the same names and statement, and the definition of total
+      domination is copied from Formal Conjectures (Apache-2.0).
+  - id: "https://doi.org/10.5281/zenodo.24571037"
+    relationship: other
+    note: >-
+      Earlier version of this proof by the same author, written against Formal
+      Conjectures on Lean 4.33.1. This repository ports it to a standalone Mathlib
+      project on Lean 4.35.0 without changes to the proof.
+
+status:
+  scope: >-
+    The corrected bound is proved for every finite simple connected graph on at
+    least two vertices, with SimpleGraph.center from Mathlib. The statement is in
+    ℕ; such graphs have γ_t(G) ≥ 2, so the subtraction is exact. The sharpness of
+    the constant is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean formalization and the manuscript and checked the
+        bound exhaustively on all connected graphs on 2 to 10 vertices. A later
+        Claude session (Claude Opus 5.5) ported the Lean proof to this standalone
+        project.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local machine"
+      prompting_notes: "Settle and formalize Written on the Wall II conjectures."
+  spend_usd: "not tracked"
+  notes: >-
+    Antonio Manrique de Lara Martín directed the work and takes responsibility for
+    it. Claude (Anthropic) wrote the formalization and the manuscript; a separate
+    Claude review pass checked the statements. The proof is checked by Lean.
+
+fidelity:
+  divergences: >-
+    The source writes the maximum of {N(e)}; it is read as the maximum of |N(e)|.
+    The statement is restricted to graphs with at least two vertices, so that G
+    has an edge and a total dominating set.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), separate review pass"
+  notes: >-
+    The Lean statement was also reviewed for fidelity to the source and approved
+    in Formal Conjectures pull request 8344. No human expert has reviewed the
+    proof.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture255"
+  statements:
+    - source: "Manuscript, corrected form of Conjecture 255"
+      lean: "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination"
+      module: "WOWII255.Solution"
+      status: proved
+      note: "|C| ≤ (γ_t(G) − 1) · max_e |N(e)| for connected G on at least two vertices."
+
+acknowledgements: "Lean and Mathlib contributors; the Formal Conjectures project, whose definitions are reused; T. Newton for the covering argument."
