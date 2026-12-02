@@ -17,8 +17,10 @@ graph `I?bnVrwyW` (graph6) on ten vertices.
 
 The definitions in namespace `SimpleGraph` are copied from Formal Conjectures (Apache-2.0),
 `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean`, `Residue.lean` and
-`Degrees.lean`, at commit `9870f42b191eef34b172f7f9da2e9c5ac23e771a`; only docstrings and
-instance arguments were adjusted. The definitions and theorems in namespace
+`Degrees.lean`, at commit `9870f42b191eef34b172f7f9da2e9c5ac23e771a`. Only docstrings, the
+placement of instance arguments and the proofs used for the termination of `residueAux` were
+changed; the proofs avoid tactics that create module-private auxiliary lemmas, so that the
+Challenge and Solution copies are identical constants. The definitions and theorems in namespace
 `WrittenOnTheWallII.GraphConjecture431a` have the same names and statements as in
 `FormalConjectures/WrittenOnTheWallII/GraphConjecture431a.lean` of
 google-deepmind/formal-conjectures pull request 8315.
@@ -67,7 +69,8 @@ def havelHakimiStep (s : List ℕ) : List ℕ :=
 termination measure for `residueAux`. -/
 theorem havelHakimiStep_length_cons (d : ℕ) (rest : List ℕ) :
     (havelHakimiStep (d :: rest)).length = rest.length := by
-  grind [havelHakimiStep, List.length_mergeSort]
+  rw [havelHakimiStep, List.splitAt_eq, List.length_mergeSort, List.length_append,
+    List.length_map, ← List.length_append, List.take_append_drop]
 
 /--
 Auxiliary function to calculate the residue recursively.
